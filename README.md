@@ -78,12 +78,12 @@ Aby uruchomić binarkę w trybie konsolowym (CLI):
 ./dist/bat_opt_app --cli --pop 30 --iters 100
 ```
 
-### 2. Uruchomienie ze źródeł za pomocą `uv`
+### 2. Uruchomienie ze źródeł za pomocą `pip`
 Zainstaluj środowisko:
 ```bash
-uv venv --python 3.12
+python -m venv .venv
 source .venv/bin/activate
-uv pip install -e ".[dev]"
+pip install -e ".[dev]"
 ```
 Uruchom aplikację GUI:
 ```bash
@@ -101,12 +101,22 @@ pytest tests/ -v
 
 ---
 
-## 📦 Budowanie Pliku Wykonywalnego (`.exe` / binarka Linux)
+## Budowanie Pliku Wykonywalnego i Folderu `dist/` (`.exe` / binarka Linux)
 
-Aby zbudować samodzielny plik za pomocą PyInstaller:
-```bash
-pyinstaller --onefile --name bat_opt_app --clean --collect-all matplotlib --collect-all numba src/main.py
-```
-Skompilowany plik zostanie wygenerowany w katalogu `dist/` (na platformie Windows powstanie `dist/bat_opt_app.exe`, na Linuxie `dist/bat_opt_app`).
+Aby utworzyć folder `dist/` ze skompilowanym plikiem wykonywalnym krok po kroku:
+
+1. Aktywuj środowisko wirtualne (jeśli jeszcze nie jest aktywne):
+   ```bash
+   source .venv/bin/activate
+   ```
+2. Zainstaluj narzędzie `pyinstaller` (jeśli nie zostało zainstalowane):
+   ```bash
+   pip install pyinstaller
+   ```
+3. Uruchom kompilację:
+   ```bash
+   pyinstaller --onefile --name bat_opt_app --clean --collect-all matplotlib --collect-all numba src/main.py
+   ```
+4. Gotowy plik wykonywalny znajdziesz w nowo utworzonym folderze `dist/` (na Windowsie `dist/bat_opt_app.exe`, na Linuxie `dist/bat_opt_app`).
 
 ---
